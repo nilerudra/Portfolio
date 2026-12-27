@@ -1,9 +1,9 @@
 import React from "react";
-import Hackothsava from "../assets/Hackothsava-2k24.png";
-import GreatNinja from "../assets/The-Great-Ninja-Hack-2k25.jpeg";
-import HackTheGap from "../assets/Hack-The-Gap-2k25.jpeg";
-import TechnoSpark from "../assets/Techno-spark-2k25.jpeg";
-import GenAI from "../assets/GenAI.png";
+import Hackothsava from "../assets/optimized/cert-hackothsava.webp";
+import GreatNinja from "../assets/optimized/cert-great-ninja.webp";
+import HackTheGap from "../assets/optimized/cert-hack-the-gap.webp";
+import TechnoSpark from "../assets/optimized/cert-techno-spark.webp";
+import GenAI from "../assets/optimized/cert-gen-ai.webp";
 import { Award, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -106,6 +106,7 @@ const Certificates = () => {
               <img
                 src={imgSrc}
                 alt={title}
+                loading="lazy"
                 className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
               />
 

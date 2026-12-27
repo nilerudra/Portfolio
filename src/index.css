@@ -1,18 +1,70 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap");
 
 body {
   font-family: "Fira Code", monospace;
 }
 
-* {
-  cursor: none !important;
+/* Sections that slide in from the side must not widen the page */
+#root {
+  overflow-x: clip;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 56px; /* keep headings clear of the floating navbar */
 }
 
-::-webkit-scrollbar {
+/* Hide scrollbars everywhere; scrolling still works */
+* {
+  scrollbar-width: none; /* Firefox and current Chrome/Edge */
+  -ms-overflow-style: none; /* legacy Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* Safari and older Chrome */
+}
+
+/* Glowing dot cursor: only for devices with a real mouse pointer */
+.glow-cursor {
   display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+
+  .glow-cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+    will-change: transform;
+  }
+
+  .glow-cursor[data-visible="true"] {
+    opacity: 1;
+  }
+
+  .glow-cursor span {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background: #f59e0b;
+    box-shadow:
+      0 0 6px 2px rgb(245 158 11 / 0.8),
+      0 0 18px 6px rgb(251 191 36 / 0.55),
+      0 0 36px 12px rgb(251 191 36 / 0.25);
+    transition: scale 0.2s ease-out;
+  }
+
+  .glow-cursor[data-active="true"] span {
+    scale: 1.7;
+  }
 }

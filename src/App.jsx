@@ -4,20 +4,30 @@ import ExperienceSection from "./components/experiences";
 import MainSection from "./components/MainSection";
 import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
-import RocketCursor from "./components/RocketCursor";
+import Skills from "./components/Skills";
+import GlowCursor from "./components/GlowCursor";
 import FadeUp from "./components/FadeUp";
 import { useEffect } from "react";
+import Try from "./Try";
 
 function App() {
   useEffect(() => {
     window.history.scrollRestoration = "manual";
-    window.scrollTo(0, 0);
+    const target =
+      window.location.hash &&
+      document.getElementById(window.location.hash.slice(1));
+
+    if (target) {
+      target.scrollIntoView({ behavior: "instant" });
+    } else {
+      window.scrollTo(0, 0);
+    }
   }, []);
 
   return (
     <>
       <div>
-        <RocketCursor />
+        <GlowCursor />
         <Navbar />
         <FadeUp>
           <MainSection />
@@ -29,11 +39,15 @@ function App() {
           <ExperienceSection />
         </FadeUp>
         <FadeUp>
+          <Skills />
+        </FadeUp>
+        <FadeUp>
           <Certificates />
         </FadeUp>
         <FadeUp>
           <Contact />
         </FadeUp>
+        {/* <Try /> */}
       </div>
     </>
   );

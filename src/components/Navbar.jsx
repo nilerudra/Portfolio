@@ -5,6 +5,7 @@ const navLinks = [
   { name: "Home", href: "#home" },
   { name: "Projects", href: "#projects" },
   { name: "Experience", href: "#experience" },
+  { name: "Skills", href: "#skills" },
   { name: "Certificates", href: "#certificates" },
   { name: "Contact", href: "#contact" },
 ];
@@ -52,7 +53,7 @@ const Navbar = () => {
 
         {/* Desktop Menu */}
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (
             <a
               key={link.name}
@@ -75,7 +76,7 @@ const Navbar = () => {
         <a
           href="mailto:rudrakshnile930@gmail.com"
           className="
-            hidden md:flex
+            hidden lg:flex
             items-center
             gap-2
             bg-black
@@ -93,7 +94,7 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
 
-        <button onClick={() => setOpen(!open)} className="md:hidden">
+        <button onClick={() => setOpen(!open)} className="lg:hidden">
           {open ? <X /> : <Menu />}
         </button>
       </div>
@@ -101,7 +102,7 @@ const Navbar = () => {
       {/* Mobile Dropdown */}
 
       {open && (
-        <div className="md:hidden mt-4 flex flex-col gap-4 pb-2">
+        <div className="lg:hidden mt-4 flex flex-col gap-4 pb-2">
           {navLinks.map((link) => (
             <a
               key={link.name}

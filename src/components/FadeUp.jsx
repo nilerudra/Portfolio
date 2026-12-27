@@ -13,7 +13,8 @@ export default function FadeUp({ children }) {
       }}
       viewport={{
         once: true,
-        amount: 0.2,
+        amount: "some",
+        margin: "0px 0px -80px 0px",
       }}
       transition={{
         duration: 0.8,

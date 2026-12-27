@@ -13,7 +13,6 @@ import {
   SiGithub,
 } from "react-icons/si";
 const coderWords = ["Coder", "Developer", "Engineer", "Full Stack Dev"];
-import Resume from "../assets/Rudraksh-Nile-Resume.pdf";
 import { motion } from "framer-motion";
 
 const techStack = [
@@ -123,7 +122,7 @@ const MainSection = () => {
         </div>
 
         {/* Intro Name */}
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -144,7 +143,7 @@ const MainSection = () => {
             <Rocket size={32} strokeWidth={2} className="text-yellow-500" />
           </motion.div>{" "}
           Hello, I'm
-        </motion.p>
+        </motion.div>
 
         {/* Main Heading */}
         <motion.h1
@@ -216,11 +215,11 @@ const MainSection = () => {
 
           <div>
             <h3 className="text-3xl font-bold text-gray-900">3+</h3>
-            <p className="text-gray-500">Years Learning</p>
+            <p className="text-gray-500">Years Experience</p>
           </div>
 
           <div>
-            <h3 className="text-3xl font-bold text-gray-900">3</h3>
+            <h3 className="text-3xl font-bold text-gray-900">4</h3>
             <p className="text-gray-500">Industry Experiences</p>
           </div>
         </motion.div>
@@ -239,7 +238,7 @@ const MainSection = () => {
         </div>
 
         {/* CTA Buttons */}
-        <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 animate-fadeIn delay-500 w-full max-w-sm">
+        <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 animate-fadeIn delay-500 w-full max-w-sm sm:max-w-lg">
           <a
             href="#projects"
             className="bg-black text-white border-2 border-black px-6 py-3 rounded-full font-semibold hover:bg-transparent hover:text-black transition text-center"

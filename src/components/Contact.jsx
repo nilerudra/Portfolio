@@ -1,7 +1,22 @@
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Github, Linkedin, Send } from "lucide-react";
 
+const EMAIL = "rudrakshnile930@gmail.com";
+
 const Contact = () => {
+  // There is no backend, so the form opens a pre-filled email instead.
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const subject = encodeURIComponent(
+      `Portfolio message from ${data.get("name")}`,
+    );
+    const body = encodeURIComponent(
+      `${data.get("message")}\n\n${data.get("name")}\n${data.get("email")}`,
+    );
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+  };
+
   return (
     <section
       id="contact"
@@ -56,10 +71,10 @@ const Contact = () => {
               <div className="flex items-center gap-4">
                 <Phone className="text-yellow-500" />
                 <a
-                  href="tel:+919522582918"
+                  href="tel:+919422582918"
                   className="text-gray-700 hover:text-yellow-500"
                 >
-                  +91 9522582918
+                  +91 9422582918
                 </a>
               </div>
 
@@ -97,6 +112,7 @@ const Contact = () => {
           {/* Right Side */}
 
           <motion.form
+            onSubmit={handleSubmit}
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -105,6 +121,10 @@ const Contact = () => {
             <div className="space-y-5">
               <input
                 type="text"
+                name="name"
+                aria-label="Your name"
+                autoComplete="name"
+                required
                 placeholder="Your Name"
                 className="
                   w-full
@@ -120,6 +140,10 @@ const Contact = () => {
 
               <input
                 type="email"
+                name="email"
+                aria-label="Your email"
+                autoComplete="email"
+                required
                 placeholder="Your Email"
                 className="
                   w-full
@@ -134,6 +158,9 @@ const Contact = () => {
               />
 
               <textarea
+                name="message"
+                aria-label="Message"
+                required
                 placeholder="Tell me about your project..."
                 rows="6"
                 className="

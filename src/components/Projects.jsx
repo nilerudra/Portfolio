@@ -1,86 +1,80 @@
-import React from "react";
-import { ExternalLink, Github, Maximize2 } from "lucide-react";
-import LearningPod from "../assets/PR2.png";
-import Farmseasy from "../assets/PR1.png";
-import Lymlyn from "../assets/PR3.png";
-import Lenden from "../assets/lenden.png";
-import Hope from "../assets/Hope.png";
+import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { GroupHeading, PlatformCard } from "./ProjectCards";
+import {
+  conferenceProjects,
+  featuredProjects,
+  journalsProject,
+  otherProjects,
+  personalProjects,
+} from "./projectsData";
 
-const projects = [
-  {
-    title: "Farmseasy",
-    description:
-      "A smart farm management platform that helps farmers manage crops, track farm activities, access agricultural resources, and improve productivity through a user-friendly dashboard.",
-    tech: ["React", "Node.js", "MongoDB", "Express.js", "Tailwind CSS"],
-    image: Farmseasy,
-    demo: "https://farmseasy-fawn.vercel.app/",
-  },
-  {
-    title: "LYMLYN",
-    description:
-      "A smart farm management platform that helps farmers manage crops, track farm activities, access agricultural resources, and improve productivity through a user-friendly dashboard.",
-    tech: ["React", "Node.js", "MongoDB", "Express.js", "Tailwind CSS"],
-    image: Lymlyn,
-    demo: "https://lymlyn.netlify.app/",
-  },
-  {
-    title: "Learning Pod",
-    description:
-      "A collaborative learning platform featuring real-time chat, personalized learning paths, and auto-categorized resources.",
-    tech: [
-      "React",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "Socket.IO",
-      "Tailwind",
-    ],
-    image: LearningPod,
-    github: "https://github.com/rudra/learning-pod",
-    demo: "https://learning-pod.netlify.app",
-  },
-  {
-    title: "Lenden",
-    description:
-      "A peer-to-peer transaction manager built with Node.js and MongoDB for tracking credits/debts between friends.",
-    tech: ["HTML", "CSS", "JavaScript", "Node.js", "Express.js", "MongoDB"],
-    image: Lenden,
-    github: "https://github.com/nilerudra/Len-Den",
-    demo: "https://lenden.vercel.app",
-  },
-  {
-    title: "Hope",
-    description:
-      "A social engagement platform to connect volunteers with NGOs, promote social work, and inspire others to replicate initiatives.",
-    tech: ["React", "Node.js", "MongoDB", "Tailwind"],
-    image: Hope,
-    github: "https://github.com/nilerudra/Hope",
-    demo: "https://hope-link.netlify.app/",
-  },
-  {
-    title: "Edunexus",
-    description:
-      "An Android app for students and teachers: progress tracking, attendance, lecture schedules, and task submissions.",
-    tech: ["Java", "XML", "Firebase"],
-    // image: Edunexus,
-    github: "https://github.com/nilerudra/Edunexus",
-    demo: "#",
-  },
-  {
-    title: "The Best Abacus",
-    description:
-      "A Windows-based interactive platform for children to practice and learn abacus skills using C# and MySQL.",
-    tech: ["C#", "MySQL", "Windows Forms"],
-    // image: "/images/abacus.png",
-    github: "https://github.com/nilerudra/abacus",
-    demo: "#",
-  },
+const grsProjects = [
+  ...featuredProjects,
+  ...conferenceProjects,
+  journalsProject,
 ];
 
-const Projects = () => {
-  return (
-    <section id="projects" className="bg-white py-20 px-6 md:px-20">
+const GrsGlobalCard = () => (
+  <motion.article
+    initial={{ opacity: 0, y: 40 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.5 }}
+  >
+    <a
+      href="/grs-global/"
+      className="group grid lg:grid-cols-5 bg-white rounded-lg overflow-hidden border border-gray-200 shadow-sm hover:shadow-2xl transition-shadow duration-500"
+    >
+      <div className="lg:col-span-3 grid grid-cols-2 gap-2 bg-[#f6f3f2] p-2">
+        {featuredProjects.map(({ title, image }) => (
+          <div key={title} className="overflow-hidden rounded aspect-video">
+            <img
+              src={image}
+              alt={`${title} website home page`}
+              loading="lazy"
+              className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+            />
+          </div>
+        ))}
+      </div>
+
+      <div className="lg:col-span-2 p-6 md:p-8 flex flex-col items-start justify-center">
+        <p className="text-sm font-semibold text-yellow-700">
+          Current role, {grsProjects.length} projects
+        </p>
+        <h3 className="mt-2 text-2xl md:text-3xl font-bold text-gray-900">
+          GRS Global
+        </h3>
+        <p className="mt-3 text-gray-600 leading-relaxed">
+          Corporate, publishing and international conference platforms I have
+          developed, redeveloped and maintained.
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {grsProjects.map(({ title }) => (
+            <li
+              key={title}
+              className="bg-yellow-100 text-yellow-800 px-2 py-1 text-xs rounded"
+            >
+              {title}
+            </li>
+          ))}
+        </ul>
+        <span className="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-black text-white group-hover:bg-gray-800 transition">
+          View all projects
+          <ArrowRight
+            size={16}
+            className="transition-transform group-hover:translate-x-1"
+          />
+        </span>
+      </div>
+    </a>
+  </motion.article>
+);
+
+const Projects = () => (
+  <section id="projects" className="bg-white py-20 px-6 md:px-20">
+    <div className="max-w-6xl mx-auto">
       <div className="text-center mb-16">
         <p className="text-sm uppercase tracking-[0.4em] text-gray-500 mb-3">
           Portfolio
@@ -91,87 +85,40 @@ const Projects = () => {
         </h2>
 
         <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
-          A collection of products, platforms, and applications I've built
-          across frontend, backend, real-time systems, and automation workflows.
+          Production platforms from my professional work, along with products I
+          have built on my own.
         </p>
       </div>
 
-      <div className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((proj, idx) => (
-          <motion.div
-            key={idx}
-            initial={{
-              opacity: 0,
-              y: 40,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.5,
-              delay: idx * 0.1,
-            }}
-            whileHover={{
-              y: -12,
-            }}
-            className="group bg-white rounded-lg overflow-hidden border border-gray-200 shadow-sm hover:shadow-2xl transition-all duration-500"
-          >
-            <div className="relative">
-              <img
-                src={proj.image}
-                alt={proj.title}
-                className="w-full h-48 object-fit"
-              />
-            </div>
-            <div className="p-6">
-              <h3 className="text-xl font-semibold text-yellow-500">
-                {proj.title}
-              </h3>
-              <p className="mt-2 text-gray-600 text-sm">{proj.description}</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {proj.tech.map((tech, i) => (
-                  <span
-                    key={i}
-                    className="bg-yellow-100 text-yellow-800 px-2 py-1 text-xs rounded"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+      <GrsGlobalCard />
 
-              <div className="mt-6 flex gap-3">
-                {proj.github && (
-                  <a
-                    href={proj.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-gray-300 hover:bg-gray-100 transition"
-                  >
-                    <Github size={16} />
-                    Code
-                  </a>
-                )}
-
-                {proj.demo !== "#" && (
-                  <a
-                    href={proj.demo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-black text-white hover:bg-gray-800 transition"
-                  >
-                    <ExternalLink size={16} />
-                    Live Demo
-                  </a>
-                )}
-              </div>
-            </div>
-          </motion.div>
+      <GroupHeading
+        title="Work at Other Companies"
+        subtitle="Integrations and business applications from my previous roles."
+      />
+      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {otherProjects.map((project, index) => (
+          <PlatformCard
+            key={project.title}
+            project={project}
+            index={index}
+            // On tablets the odd last card fills its row
+            className="last:odd:md:col-span-2 last:odd:lg:col-span-1"
+          />
         ))}
       </div>
-    </section>
-  );
-};
+
+      <GroupHeading
+        title="Personal Projects"
+        subtitle="Products and apps built outside my day-to-day work."
+      />
+      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {personalProjects.map((project, index) => (
+          <PlatformCard key={project.title} project={project} index={index} />
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Projects;
